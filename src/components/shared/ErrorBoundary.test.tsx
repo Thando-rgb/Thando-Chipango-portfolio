@@ -23,7 +23,7 @@ describe('ErrorBoundary', () => {
     expect(screen.getByRole('button', { name: /reload the page/i })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /email me directly/i })).toHaveAttribute(
       'href',
-      'mailto:thandochipango316@gmail.com',
+      'mailto:thandochipango21@gmail.com',
     )
     expect(console.error).toHaveBeenCalled()
   })

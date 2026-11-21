@@ -1,5 +1,5 @@
 export const contact = {
-  email: 'thandochipango316@gmail.com',
+  email: 'thandochipango21@gmail.com',
   phone: '+265 992 714 117',
   github: 'https://github.com/Thando-rgb',
   linkedin: 'https://www.linkedin.com/in/thando-chipango',

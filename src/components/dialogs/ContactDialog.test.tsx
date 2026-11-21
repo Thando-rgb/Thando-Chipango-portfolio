@@ -71,7 +71,7 @@ describe('ContactDialog', () => {
     expect(screen.getByRole('link', { name: /open email draft/i }).getAttribute('href')).toMatch(/^mailto:/)
 
     fireEvent.click(screen.getByRole('button', { name: /copy draft/i }))
-    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('To: thandochipango316@gmail.com'))
+    expect(writeText).toHaveBeenCalledWith(expect.stringContaining('To: thandochipango21@gmail.com'))
     expect(await screen.findByRole('button', { name: /draft copied/i })).toBeInTheDocument()
   })
 
@@ -90,7 +90,7 @@ describe('ContactDialog', () => {
     render(<ContactDialog onClose={vi.fn()} subject="Hello" />)
     expect(screen.getByRole('link', { name: /email me directly/i })).toHaveAttribute(
       'href',
-      'mailto:thandochipango316@gmail.com',
+      'mailto:thandochipango21@gmail.com',
     )
   })
 

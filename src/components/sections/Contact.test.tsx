@@ -19,9 +19,9 @@ describe('Contact', () => {
 
   it('renders the email mailto link', () => {
     render(<Contact onContact={vi.fn()} />)
-    expect(screen.getByRole('link', { name: /thandochipango316@gmail.com/i })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /thandochipango21@gmail.com/i })).toHaveAttribute(
       'href',
-      'mailto:thandochipango316@gmail.com',
+      'mailto:thandochipango21@gmail.com',
     )
   })
 

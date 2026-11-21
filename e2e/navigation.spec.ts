@@ -18,7 +18,7 @@ test.describe('Navigation and footer links', () => {
   test('email and phone contact links resolve correctly', async ({ page }) => {
     await page.goto('/')
 
-    await expect(page.getByRole('link', { name: 'thandochipango316@gmail.com' })).toHaveAttribute('href', 'mailto:thandochipango316@gmail.com')
+    await expect(page.getByRole('link', { name: 'thandochipango21@gmail.com' })).toHaveAttribute('href', 'mailto:thandochipango21@gmail.com')
     await expect(page.getByRole('link', { name: '+265 992 714 117' })).toHaveAttribute('href', 'tel:+265 992 714 117')
   })
 })

@@ -34,7 +34,7 @@ describe('Footer', () => {
     )
     expect(screen.getByRole('link', { name: /email thando/i })).toHaveAttribute(
       'href',
-      'mailto:thandochipango316@gmail.com',
+      'mailto:thandochipango21@gmail.com',
     )
     expect(screen.getByRole('link', { name: /download cv/i })).toHaveAttribute('href', '/resume.pdf')
   })

@@ -60,7 +60,7 @@ const Hero: React.FC = () => {
                   addressCountry: 'MW',
                 },
               },
-              email: 'thandochipango316@gmail.com',
+              email: 'thandochipango21@gmail.com',
               sameAs: [
                 'https://github.com/Thando-rgb',
                 'https://www.linkedin.com/in/thando-chipango',
