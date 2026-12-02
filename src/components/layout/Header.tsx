@@ -4,26 +4,15 @@ import { ArrowUpRight, Download, Menu, X } from 'lucide-react'
 import { contact } from '../../data'
 
 const navigation = [
-  { label: 'Work', id: 'work' },
-  { label: 'About', id: 'about' },
-  { label: 'Experience', id: 'experience' },
-  { label: 'Contact', id: 'contact' },
+  { label: 'Home', href: '/' },
+  { label: 'Work', href: '/work/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/contact/' },
 ]
 
-const Header: React.FC<{ onContact: () => void }> = ({ onContact }) => {
+const Header: React.FC<{ active?: string }> = ({ active }) => {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeSection, setActiveSection] = useState('home')
   const headerRef = useRef<HTMLElement>(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActiveSection(entry.target.id)
-      })
-    }, { rootMargin: '-15% 0px -65% 0px' })
-    document.querySelectorAll('[data-nav-section]').forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -61,17 +50,14 @@ const Header: React.FC<{ onContact: () => void }> = ({ onContact }) => {
   return (
     <header className="site-header" ref={headerRef}>
       <div className="container header-inner">
-        <a href="#home" className="wordmark" aria-label="Thando Chipango, back to home" onClick={() => setMenuOpen(false)}>tc<span>.</span></a>
+        <a href="/" className="wordmark" aria-label="Thando Chipango, back to home" onClick={() => setMenuOpen(false)}>tc<span>.</span></a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => (
-            <a key={item.id} href={`#${item.id}`} className={activeSection === item.id ? 'is-active' : ''} aria-current={activeSection === item.id ? 'location' : undefined}>{item.label}</a>
+            <a key={item.href} href={item.href} className={active === item.href ? 'is-active' : ''} aria-current={active === item.href ? 'page' : undefined}>{item.label}</a>
           ))}
         </nav>
         <div className="header-actions">
-          <button className="header-contact" onClick={() => {
-            setMenuOpen(false)
-            onContact()
-          }}>Let's talk <ArrowUpRight aria-hidden="true" size={15} /></button>
+          <a className="header-contact" href="/contact/">Let's talk <ArrowUpRight aria-hidden="true" size={15} /></a>
           <button className="menu-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
@@ -82,7 +68,7 @@ const Header: React.FC<{ onContact: () => void }> = ({ onContact }) => {
           <m.nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" initial={{ maxHeight: 0, opacity: 0 }} animate={{ maxHeight: 500, opacity: 1 }} exit={{ maxHeight: 0, opacity: 0 }}>
             <div>
               {navigation.map((item, index) => (
-                <a key={item.id} href={`#${item.id}`} onClick={() => setMenuOpen(false)}>
+                <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
                   <span className="mono">0{index + 1}</span>{item.label}<ArrowUpRight aria-hidden="true" size={23} />
                 </a>
               ))}

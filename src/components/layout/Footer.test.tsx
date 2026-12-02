@@ -5,8 +5,8 @@ import Footer from './Footer'
 describe('Footer', () => {
   it('renders the brand wordmark linking back to home', () => {
     render(<Footer />)
-    const wordmark = screen.getByRole('link', { name: /thando chipango, back to top/i })
-    expect(wordmark).toHaveAttribute('href', '#home')
+    const wordmark = screen.getByRole('link', { name: /thando chipango, back to home/i })
+    expect(wordmark).toHaveAttribute('href', '/')
     expect(wordmark).toHaveTextContent('tc.')
   })
 
@@ -24,19 +24,18 @@ describe('Footer', () => {
     expect(screen.getByRole('link', { name: /cookie policy/i })).toHaveAttribute('href', '/cookie-policy.html')
   })
 
-  it('renders the Keep in touch column with social and contact links', () => {
+  it('renders the Keep in touch column with brand-colored social icon links', () => {
     render(<Footer />)
     expect(screen.getByRole('heading', { name: /keep in touch/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /github/i })).toHaveAttribute('href', 'https://github.com/Thando-rgb')
-    expect(screen.getByRole('link', { name: /linkedin/i })).toHaveAttribute(
-      'href',
-      'https://www.linkedin.com/in/thando-chipango',
-    )
-    expect(screen.getByRole('link', { name: /email thando/i })).toHaveAttribute(
-      'href',
-      'mailto:thandochipango21@gmail.com',
-    )
-    expect(screen.getByRole('link', { name: /download cv/i })).toHaveAttribute('href', '/resume.pdf')
+    const github = screen.getByRole('link', { name: /github/i })
+    expect(github).toHaveAttribute('href', 'https://github.com/Thando-rgb')
+    expect(github.querySelector('img')).toHaveAttribute('src', '/icons/github.svg')
+    const linkedin = screen.getByRole('link', { name: /linkedin/i })
+    expect(linkedin).toHaveAttribute('href', 'https://www.linkedin.com/in/thando-chipango')
+    expect(linkedin.querySelector('img')).toHaveAttribute('src', '/icons/linkedin.svg')
+    const email = screen.getByRole('link', { name: /email thando/i })
+    expect(email).toHaveAttribute('href', 'mailto:thandochipango21@gmail.com')
+    expect(email.querySelector('img')).toHaveAttribute('src', '/icons/gmail.svg')
   })
 
   it('renders a mailto-based newsletter signup', () => {
@@ -46,8 +45,8 @@ describe('Footer', () => {
     expect(newsletter).toHaveAttribute('href', expect.stringContaining('Newsletter%20signup'))
   })
 
-  it('renders a back to top link', () => {
+  it('renders a back to top button', () => {
     render(<Footer />)
-    expect(screen.getByRole('link', { name: 'Back to top' })).toHaveAttribute('href', '#home')
+    expect(screen.getByRole('button', { name: /back to top/i })).toBeInTheDocument()
   })
 })

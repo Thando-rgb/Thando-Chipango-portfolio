@@ -4,13 +4,28 @@ A responsive portfolio built with React, TypeScript, Vite, Tailwind CSS v4, Fram
 
 ## Content
 
-- `src/data.ts` contains projects, experience, education, skills, and verified contact links.
-- `src/App.tsx` composes the page from `src/components/layout` (header, footer), `src/components/sections` (hero, work, about, journey, currently, contact), `src/components/dialogs` (native-modal dialogs), and `src/components/shared` (reveal animation, section labels). Shared logic lives in `src/hooks`.
+The site is a **multi-page** static React app. Each page is its own HTML entry with a unique title, meta description, and canonical URL, so every project and section is independently indexable and shareable.
+
+- `src/data.ts` contains projects (with `challenge`, `approach`, `outcome`, `role`, `decisions`, `features`), experience, education, skills, and verified contact links. It is the single source of truth for every page.
+- `src/App.tsx` is a tiny router that picks a page component from `window.location.pathname`.
+- `src/pages/` holds the pages: `Home`, `WorkIndex`, `WorkCaseStudy`, `AboutPage`, `ContactPage`.
+- `src/components/layout` (header, footer, `PageShell`), `src/components/sections` (hero, project grid, about, journey, currently), `src/components/ContactForm`, and `src/components/shared` (reveal animation, section labels, error boundary) are reused across pages. Shared logic lives in `src/hooks` (`useCopy`, `useSeo`).
 - `src/components/ProjectPreview.tsx` contains the project artwork and screenshot fallbacks.
-- `src/index.css` defines the ivory-and-forest visual system and responsive layouts.
+- `src/index.css` defines the ivory-and-forest visual system, page-specific layouts, and responsive rules.
 - `src/fonts.css` self-hosts Manrope and DM Mono through `@fontsource` packages, so the site makes no third-party font requests.
-- `public/images/malawi-landscape.png` is the locally hosted hero landscape (with responsive `.webp` sources), inspired by the Malawian highlands. `public/resume.pdf` serves the CV download and `public/robots.txt` allows crawling.
+- `scripts/generate-pages.js` writes the per-page HTML entry files (`work/index.html`, `about/index.html`, `contact/index.html`, and `work/<slug>/index.html`) from the project data, keeping titles and canonical URLs in sync. It runs automatically before `dev` and `build`.
+- `public/images/malawi-landscape.png` is the locally hosted hero landscape (with responsive `.webp` sources). `public/resume.pdf` serves the CV download and `public/robots.txt` allows crawling.
 - `scripts/optimize-images.js` regenerates the optimized `.webp` assets with sharp from sources in `scripts/source/`.
+
+### Pages
+
+| Route | Purpose |
+|-------|---------|
+| `/` | Home — hero, featured work, about teaser, contact CTA |
+| `/work/` | Projects index with category filters |
+| `/work/<slug>/` | Full case study (problem, role, approach, decisions, result, related work) |
+| `/about/` | Bio, skills, experience & education journey, currently exploring |
+| `/contact/` | Contact details, enquiry form, and what to include |
 
 ## Contact
 

@@ -2,16 +2,16 @@ import React from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { Reveal, SectionLabel } from '../shared'
 
-const Currently: React.FC<{ onContact: () => void }> = ({ onContact }) => {
+const Currently: React.FC = () => {
   return (
-    <section className="currently-section" id="currently" data-nav-section aria-labelledby="currently-title">
+    <section className="currently-section" aria-labelledby="currently-title">
       <div className="container currently-layout">
         <Reveal className="currently-copy">
           <SectionLabel number="04" light>ON THE WORKBENCH</SectionLabel>
           <div className="progress-label mono"><i /> CURRENTLY EXPLORING</div>
           <h2 className="section-title" id="currently-title">Data for real impact.</h2>
           <p>Exploring large-scale Google Local datasets: cleaning 66,000+ records, building NLP pipelines, and comparing sentiment models to turn unstructured reviews into actionable insights.</p>
-          <button className="text-link text-link-light" onClick={onContact}>Let's talk about data &amp; AI <ArrowUpRight aria-hidden="true" size={16} /></button>
+          <a className="text-link text-link-light" href="/contact/">Let's talk about data &amp; AI <ArrowUpRight aria-hidden="true" size={16} /></a>
         </Reveal>
         <div className="currently-art">
           <div className="currently-data-panel">

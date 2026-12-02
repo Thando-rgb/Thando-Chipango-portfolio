@@ -1,6 +1,6 @@
 export { default as Hero } from './Hero'
-export { default as SelectedWork } from './SelectedWork'
+export { default as ProjectGrid } from './ProjectGrid'
+export { default as ProjectPreviewDialog } from './ProjectPreviewDialog'
 export { default as About } from './About'
 export { default as Journey } from './Journey'
 export { default as Currently } from './Currently'
-export { default as Contact } from './Contact'

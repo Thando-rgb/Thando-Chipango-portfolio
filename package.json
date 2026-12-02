@@ -4,9 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "npm run generate:pages && vite",
+    "build": "npm run generate:pages && vite build",
     "preview": "vite preview",
+    "generate:pages": "node scripts/generate-pages.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",

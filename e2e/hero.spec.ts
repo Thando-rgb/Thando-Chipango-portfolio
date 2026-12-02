@@ -10,7 +10,7 @@ test.describe('Hero section', () => {
     await expect(page.getByRole('link', { name: /scroll to selected work/i })).toHaveAttribute('href', '#work')
   })
 
-  test('"Explore my work" link scrolls to work section', async ({ page }) => {
+  test('"Explore my work" link scrolls to the work section on the home page', async ({ page }) => {
     await page.goto('/')
 
     await expect(page.getByRole('link', { name: /explore my work/i })).toHaveAttribute('href', '#work')

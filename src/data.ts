@@ -22,6 +22,8 @@ export interface Project {
   challenge: string;
   approach: string;
   outcome: string;
+  role: string;
+  decisions: string[];
   features: string[];
   github?: string;
   live?: string;
@@ -41,6 +43,12 @@ export const projects: Project[] = [
     challenge: 'Work with large, messy real-world data (22,476 places, 21,767 reviews, 21,858 users) with broken links, missing values, and free-text that needed careful cleaning.',
     approach: 'Cleaned and structured data with pandas and regex, profiled quality, cross-checked with SQL in SQLite, preprocessed text (language detection, contraction expansion, spell correction, tokenization, lemmatization), and compared VADER, TextBlob and Logistic Regression for sentiment classification.',
     outcome: 'Classified sentiment of 15,960 English reviews. Logistic Regression achieved 85.3% accuracy on a held-out test set (VADER 83.4%, TextBlob 80.4%). Findings translated into a business strategy with data ethics and GDPR safeguards considered.',
+    role: 'Solo coursework project — I owned the full pipeline end to end, from raw data ingestion and cleaning through modelling, evaluation, and the written business recommendation.',
+    decisions: [
+      'Chose pandas + SQLite together so every pandas result could be cross-checked with SQL before trusting it.',
+      'Compared three sentiment approaches (VADER, TextBlob, Logistic Regression) instead of assuming one lexicon-based tool was enough.',
+      'Treated data ethics and GDPR as first-class requirements, not an afterthought, given the reviews were personal data.',
+    ],
     features: ['End-to-end data cleaning and profiling', 'NLP preprocessing pipeline', 'Multi-model sentiment classification with evaluation', 'SQL validation of pandas results', 'Ethics and GDPR considerations'],
   },
   {
@@ -56,6 +64,12 @@ export const projects: Project[] = [
     challenge: 'Understand how network attacks actually work, then build a system that can recognise them in live traffic. No follow-along tutorial, just independent research, experimentation, and a lot of debugging.',
     approach: 'Built a packet-capture engine with Python and Scapy, using sliding time windows to identify suspicious traffic patterns. A Flask dashboard brings detections into view with timestamped event logs, attack breakdowns, and automatically refreshed data.',
     outcome: 'Successfully detected port scans, SYN floods, and ARP sweeps in a controlled test environment using a Kali Linux attacker VM and a Windows defender. This is a hands-on learning system, not a production-grade security product.',
+    role: 'Solo build — I researched attack behaviour, designed the detection engine, and built the Flask dashboard and logging layer myself.',
+    decisions: [
+      'Used sliding time windows rather than fixed thresholds so detection adapts to normal traffic bursts.',
+      'Kept the tool deliberately scoped as a learning system, not a production security product, and said so plainly.',
+      'Built a real packet-capture engine with Scapy instead of replaying canned fixtures, so detections reflect live traffic.',
+    ],
     features: ['Live network traffic capture and analysis', 'Port scan, SYN flood, ARP sweep, and ping sweep detection', 'Persistent logs and configurable detection thresholds', 'Dashboard with attack breakdowns and an event timeline'],
     github: 'https://github.com/Thando-rgb/NIDS',
   },
@@ -72,6 +86,12 @@ export const projects: Project[] = [
     challenge: 'Smallholder poultry farmers need a straightforward way to understand their operations, from daily egg production to the real cost of feed. The experience needs to work on smartphones and low-bandwidth connections.',
     approach: 'Designed and developed a responsive management platform with an intuitive overview of flock inventory, bird health, feed consumption, production, and finances. The interface prioritises the everyday tasks farmers actually need to complete.',
     outcome: 'Deployed as a pilot with 10 local farmers in Lilongwe, with positive feedback on usability and practical impact. The platform continues to develop around real farmer needs.',
+    role: 'Designed and developed the platform solo, then iterated on it directly with the pilot farmers in Lilongwe.',
+    decisions: [
+      'Prioritised the everyday tasks farmers actually complete over a feature-heavy dashboard.',
+      'Designed mobile-first for smartphones and low-bandwidth connections, the reality for smallholder farmers.',
+      'Let real pilot feedback drive the roadmap rather than adding features speculatively.',
+    ],
     features: ['Flock inventory, breed, age, and health tracking', 'Feed consumption, stock, and cost management', 'Egg production, mortality, and vaccination records', 'Financial tracking to support informed decisions'],
   },
   {
@@ -87,6 +107,12 @@ export const projects: Project[] = [
     challenge: 'Give NexaCode a responsive, professional marketing platform with a clear service hierarchy and a stable technical foundation.',
     approach: 'Built the platform on Next.js and Tailwind CSS, deployed through Vercel, and integrated Playwright end-to-end testing. Diagnosed and resolved a critical Content Security Policy nonce mismatch that was causing hydration failures across the site.',
     outcome: 'Delivered the company\'s primary marketing and business platform, along with a practical improvement roadmap covering SEO, WCAG accessibility, security hardening, and code modernisation.',
+    role: 'Co-founder and web developer — I led the build, the deployment pipeline, and the technical roadmap alongside a six-person freelance team.',
+    decisions: [
+      'Built on Next.js and Tailwind for a performance-conscious, SEO-ready foundation rather than a heavier stack.',
+      'Diagnosed and fixed a critical CSP nonce mismatch causing sitewide hydration failures instead of masking it.',
+      'Added Playwright end-to-end testing that runs before production deploys to catch regressions early.',
+    ],
     features: ['Responsive service and business presentation', 'Performance-conscious Next.js architecture', 'Automated end-to-end validation with Playwright', 'Security debugging and a long-term improvement roadmap'],
     live: 'https://nexa-web-swart.vercel.app/',
   },
@@ -103,6 +129,12 @@ export const projects: Project[] = [
     challenge: 'Build a focused, accessible place to share my projects, technical skills, and growing professional experience without relying on a JavaScript framework.',
     approach: 'Created a dark-themed, mobile-first portfolio using semantic HTML, Tailwind CSS, and vanilla JavaScript. Added smooth section transitions, animated navigation, and live project previews.',
     outcome: 'Shipped a responsive personal website on Vercel, bringing project work, experience, and direct contact avenues together in one place. The original version remains available to explore.',
+    role: 'Solo design and development — the original framework-free version, now evolved into this multi-page React build.',
+    decisions: [
+      'Kept the original framework-free with semantic HTML and vanilla JavaScript to prove the fundamentals.',
+      'Added live iframe project previews on hover to make the work tangible without leaving the page.',
+      'Rebuilt this redesign as a multi-page React site so each project and section has its own indexable URL.',
+    ],
     features: ['Framework-free, modular implementation', 'Responsive navigation and smooth scrolling', 'Live iframe project previews on hover', 'Accessible content structure and direct contact links'],
     github: 'https://github.com/Thando-rgb/portfolio',
     live: 'https://thando-portfolio-swart.vercel.app/',
@@ -161,7 +193,7 @@ export const experience: JourneyItem[] = [
   },
   {
     id: 'tn-farms-role',
-    period: '2020 – Present',
+    period: '2023 to 2026',
     title: 'Assistant Farm Manager',
     organisation: 'TN Farms',
     type: 'FARM OPERATIONS',

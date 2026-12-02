@@ -13,7 +13,7 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 2, name: /thoughtful code/i })).toBeInTheDocument()
   })
 
-  it('renders the explore my work CTA linking to work section', () => {
+  it('renders the explore my work CTA linking to the work section anchor', () => {
     render(<Hero />)
     expect(screen.getByRole('link', { name: /explore my work/i })).toHaveAttribute('href', '#work')
   })
