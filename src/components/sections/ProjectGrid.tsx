@@ -41,6 +41,7 @@ interface ProjectGridProps {
 const ProjectGrid: React.FC<ProjectGridProps> = ({ mode = 'index', onProject }) => {
   const [filter, setFilter] = useState<'All work' | ProjectCategory>('All work')
   const isIndex = mode === 'index'
+  const WorkTitle = isIndex ? 'h1' : 'h2'
   const source = isIndex ? projects : projects.slice(0, 4)
   const visibleProjects = !isIndex || filter === 'All work' ? source : source.filter((project) => project.category === filter)
 
@@ -50,7 +51,7 @@ const ProjectGrid: React.FC<ProjectGridProps> = ({ mode = 'index', onProject }) 
         <Reveal>
           <SectionLabel number="01">SELECTED WORK</SectionLabel>
           <div className="section-heading-row">
-            <h2 id="work-title" className="section-title">Ideas, made real<span className="green-period">.</span></h2>
+            <WorkTitle id="work-title" className="section-title">{isIndex && <span className="sr-only">Thando Chipango — </span>}Ideas, made real<span className="green-period">.</span></WorkTitle>
             <p>{isIndex ? <>A few things I've built, explained in depth.<br />Different challenges. The same intention.</> : <>A selection of things I've built.<br />Different challenges. The same intention.</>}</p>
           </div>
         </Reveal>

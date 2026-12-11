@@ -28,7 +28,7 @@ const Home: React.FC = () => {
             <a href="/about/" className="text-link">More about me &amp; my journey <ArrowUpRight aria-hidden="true" size={16} /></a>
           </Reveal>
           <Reveal className="home-about-copy" delay={0.1}>
-            <p>I'm Thando, an IT student, Data Science enthusiast and developer from Lilongwe, Malawi. I care about technology that does something useful, not just something impressive.</p>
+            <p>I'm Thando Chipango, an IT student, Data Science enthusiast and developer from Lilongwe, Malawi. I care about technology that does something useful, not just something impressive.</p>
             <p>My work sits at the intersection of full-stack development, data analysis, and cybersecurity — from cleaning 66,000+ records in Python and SQL to building a network intrusion detection system and a poultry platform used by local farmers.</p>
             <a href={contact.cv} target="_blank" rel="noreferrer" download="Thando_Chipango_CV.pdf" className="cv-link">Download CV <Download aria-hidden="true" size={14} /></a>
           </Reveal>

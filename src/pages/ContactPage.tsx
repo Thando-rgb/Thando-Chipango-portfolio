@@ -9,7 +9,7 @@ import { useCopy, useSeo } from '../hooks'
 const ContactPage: React.FC = () => {
   const { copy, copyState } = useCopy()
   useSeo({
-    title: 'Contact | Thando Chipango',
+    title: 'Thando Chipango | Contact',
     description:
       'Get in touch with Thando Chipango — a developer and IT student in Lilongwe, Malawi. Email, phone, or a quick project enquiry.',
     canonical: 'https://thando-portfolio-swart.vercel.app/contact/',
@@ -23,7 +23,7 @@ const ContactPage: React.FC = () => {
             <SectionLabel number="05">LET'S MAKE SOMETHING HAPPEN</SectionLabel>
             <div className="contact-layout">
               <div>
-                <h1 id="contact-title">Let's build<br />something good<span className="green-period">.</span></h1>
+                <h1 id="contact-title"><span className="sr-only">Thando Chipango — </span>Let's build<br />something good<span className="green-period">.</span></h1>
                 <div className="email-line">
                   <a href={`mailto:${contact.email}`}>{contact.email}</a>
                   <button className="copy-button" onClick={() => void copy(contact.email)} aria-label={copyState === 'copied' ? 'Email address copied' : 'Copy email address'} title="Copy email address">

@@ -5,7 +5,7 @@ import { useSeo } from '../hooks'
 
 const AboutPage: React.FC = () => {
   useSeo({
-    title: 'About & Experience | Thando Chipango',
+    title: 'Thando Chipango | About & Experience',
     description:
       'The story, skills, and journey behind Thando Chipango — IT student and developer in Lilongwe, Malawi, working across full-stack development, data, and cybersecurity.',
     canonical: 'https://thando-portfolio-swart.vercel.app/about/',

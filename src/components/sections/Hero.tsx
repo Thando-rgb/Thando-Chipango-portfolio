@@ -30,50 +30,13 @@ const Hero: React.FC = () => {
         </div>
         <m.div className="hero-intro" initial={{ opacity: 0, y: 22 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.85, delay: 0.45 }}>
           <h2>Thoughtful code.<br />Real-world impact.</h2>
-          <p>I build secure, data-driven digital experiences across full-stack development, cybersecurity and AI. Based in Lilongwe, Malawi.</p>
+          <p>Thando Chipango builds secure, data-driven digital experiences across full-stack development, cybersecurity and AI. Based in Lilongwe, Malawi.</p>
           <div className="hero-cta">
             <a href="#work" className="button button-dark">Explore my work <ArrowDown aria-hidden="true" size={16} /></a>
             <a href={contact.cv} target="_blank" rel="noreferrer" download="Thando_Chipango_CV.pdf" className="cv-link">Download CV <Download aria-hidden="true" size={14} /></a>
           </div>
         </m.div>
       </div>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              name: 'Thando Chipango',
-              url: 'https://thando-portfolio-swart.vercel.app/',
-              image: 'https://thando-portfolio-swart.vercel.app/images/og-card.jpg',
-              jobTitle: 'IT Student & Full-Stack Developer',
-              worksFor: {
-                '@type': 'Organization',
-                name: 'NexaCode Systems',
-                url: 'https://nexa-web-swart.vercel.app/',
-              },
-              location: {
-                '@type': 'Place',
-                address: {
-                  '@type': 'PostalAddress',
-                  addressLocality: 'Lilongwe',
-                  addressCountry: 'MW',
-                },
-              },
-              email: 'thandochipango21@gmail.com',
-              sameAs: [
-                'https://github.com/Thando-rgb',
-                'https://www.linkedin.com/in/thando-chipango',
-              ],
-              alumniOf: {
-                '@type': 'CollegeOrUniversity',
-                name: 'National College of Information Technology (NACIT)',
-              },
-              description:
-                'IT student and developer from Lilongwe, Malawi. Full-stack development, data analysis, cybersecurity, and business principles.',
-            }),
-          }}
-        />
         <a href="#work" className="hero-scroll" aria-label="Scroll to selected work"><ArrowDown aria-hidden="true" size={20} /></a>
     </section>
   )

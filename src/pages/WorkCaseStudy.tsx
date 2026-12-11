@@ -11,7 +11,7 @@ const WorkCaseStudy: React.FC<{ slug: string }> = ({ slug }) => {
   const project = projects[index]
 
   useSeo({
-    title: project ? `${project.title} | Thando Chipango` : 'Project not found | Thando Chipango',
+    title: project ? `Thando Chipango | ${project.title}` : 'Thando Chipango | Project not found',
     description: project ? project.description : 'This project could not be found.',
     canonical: project ? `https://thando-portfolio-swart.vercel.app/work/${project.id}/` : undefined,
   })

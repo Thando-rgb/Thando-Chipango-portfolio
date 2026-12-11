@@ -5,7 +5,7 @@ import { useSeo } from '../hooks'
 
 const WorkIndex: React.FC = () => {
   useSeo({
-    title: 'Selected Work | Thando Chipango',
+    title: 'Thando Chipango | Selected Work',
     description:
       'A selection of projects across web development, cybersecurity, and data science — each with a full case study on problem, approach, and outcome.',
     canonical: 'https://thando-portfolio-swart.vercel.app/work/',

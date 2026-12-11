@@ -31,20 +31,64 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Thando Chipango",
-        "jobTitle": "Developer",
-        "description": "Developer, IT student, and creative problem solver based in Lilongwe, Malawi.",
-        "url": "https://thando-portfolio-swart.vercel.app/",
-        "email": "mailto:thandochipango21@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Lilongwe",
-          "addressCountry": "MW"
-        },
-        "sameAs": [
-          "https://github.com/Thando-rgb",
-          "https://www.linkedin.com/in/thando-chipango"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://thando-portfolio-swart.vercel.app/#person",
+            "name": "Thando Chipango",
+            "url": "https://thando-portfolio-swart.vercel.app/",
+            "image": "https://thando-portfolio-swart.vercel.app/images/og-card.jpg",
+            "jobTitle": "IT Student & Full-Stack Developer",
+            "description": "IT student and developer from Lilongwe, Malawi. Full-stack development, data analysis, cybersecurity, and business principles.",
+            "email": "mailto:thandochipango21@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Lilongwe",
+              "addressCountry": "MW"
+            },
+            "worksFor": { "@id": "https://thando-portfolio-swart.vercel.app/#nexacode-systems" },
+            "alumniOf": { "@id": "https://thando-portfolio-swart.vercel.app/#nacit" },
+            "sameAs": [
+              "https://github.com/Thando-rgb",
+              "https://www.linkedin.com/in/thando-chipango"
+            ],
+            "knowsAbout": [
+              "Full-stack development",
+              "Data analysis",
+              "Cybersecurity",
+              "Artificial intelligence"
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://thando-portfolio-swart.vercel.app/#nexacode-systems",
+            "name": "NexaCode Systems",
+            "url": "https://nexa-web-swart.vercel.app/"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "@id": "https://thando-portfolio-swart.vercel.app/#nacit",
+            "name": "National College of Information Technology (NACIT)"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://thando-portfolio-swart.vercel.app/#website",
+            "name": "Thando Chipango Portfolio",
+            "url": "https://thando-portfolio-swart.vercel.app/",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://thando-portfolio-swart.vercel.app/#person" },
+            "author": { "@id": "https://thando-portfolio-swart.vercel.app/#person" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://thando-portfolio-swart.vercel.app/#webpage",
+            "url": "https://thando-portfolio-swart.vercel.app/",
+            "name": "Thando Chipango | Developer & Creative Problem Solver",
+            "description": "Thando Chipango is a developer and IT student in Lilongwe, Malawi. Explore thoughtful web platforms, network security tools, and real-world problem solving.",
+            "isPartOf": { "@id": "https://thando-portfolio-swart.vercel.app/#website" },
+            "about": { "@id": "https://thando-portfolio-swart.vercel.app/#person" },
+            "inLanguage": "en"
+          }
         ]
       }
     </script>
@@ -61,7 +105,13 @@
       </style>
       <div class="noscript-fallback">
         <h1>Thando Chipango.</h1>
+        <p>Thando Chipango is a developer and IT student in Lilongwe, Malawi, working across full-stack development, data analysis, and cybersecurity. Explore thoughtful web platforms, network security tools, and real-world problem solving.</p>
         <p>This portfolio is built with JavaScript, which your browser has disabled. You can still reach me directly:</p>
+        <p>
+          <a href="/work/">Work</a> ·
+          <a href="/about/">About</a> ·
+          <a href="/contact/">Contact</a>
+        </p>
         <p>
           <a href="mailto:thandochipango21@gmail.com">thandochipango21@gmail.com</a><br />
           <a href="https://github.com/Thando-rgb">GitHub</a> ·

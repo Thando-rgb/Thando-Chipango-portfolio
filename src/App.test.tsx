@@ -41,7 +41,7 @@ describe('App routing', () => {
   it('renders the work index at /work/', () => {
     setPath('/work/')
     render(<App />)
-    expect(screen.getByRole('heading', { level: 2, name: /ideas, made real/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /thando chipango.*ideas, made real/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /all work/i })).toHaveAttribute('aria-pressed', 'true')
   })
 
@@ -60,7 +60,7 @@ describe('App routing', () => {
   it('renders the about page at /about/', () => {
     setPath('/about/')
     render(<App />)
-    expect(screen.getByRole('heading', { level: 2, name: /a curious mind/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 1, name: /thando chipango.*a curious mind/i })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2, name: /always learning/i })).toBeInTheDocument()
   })
 
