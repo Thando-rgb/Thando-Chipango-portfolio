@@ -7,17 +7,27 @@ if (!url || !/^https:\/\/[^\s/]+$/.test(url)) {
   process.exit(1)
 }
 
-const placeholder = 'https://REPLACE-ME.vercel.app'
-const files = ['index.html', 'public/robots.txt', 'public/sitemap.xml']
+const current = 'https://thando-portfolio-swart.vercel.app'
+const files = [
+  'index.html',
+  'public/robots.txt',
+  'public/sitemap.xml',
+  'scripts/generate-pages.js',
+]
 
+let changed = 0
 for (const file of files) {
   const content = fs.readFileSync(file, 'utf8')
-  if (!content.includes(placeholder)) {
-    console.warn(`${file}: placeholder not found, skipping`)
+  if (!content.includes(current)) {
+    console.warn(`${file}: current URL ${current} not found, skipping`)
     continue
   }
-  fs.writeFileSync(file, content.split(placeholder).join(url))
-  console.log(`${file}: ${placeholder} -> ${url}`)
+  fs.writeFileSync(file, content.split(current).join(url))
+  console.log(`${file}: ${current} -> ${url}`)
+  changed += 1
 }
 
+if (changed === 0) {
+  console.warn('no files were updated; current URL may already match the target')
+}
 console.log('site url updated')

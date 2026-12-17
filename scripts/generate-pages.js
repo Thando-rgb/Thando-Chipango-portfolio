@@ -4,6 +4,7 @@
 // fallback and hero image preload.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
+import { projects } from '../src/data.ts'
 
 const SITE = 'https://thando-portfolio-swart.vercel.app'
 
@@ -93,39 +94,6 @@ function structuredData({ canonical, title, description, crumbs }) {
     ],
   }
 }
-
-const projects = [
-  {
-    id: 'google-local-sentiment',
-    title: 'Google Local Datasets - Sentiment Analysis (School Assignment)',
-    description:
-      'Cleaning, analysing and classifying sentiment across 66,000+ Google Local reviews and places.',
-  },
-  {
-    id: 'network-intrusion-detection',
-    title: 'Network Intrusion Detection',
-    description:
-      'Making invisible threats visible. A real-time network security tool, built from the ground up.',
-  },
-  {
-    id: 'poultry-management',
-    title: 'Poultry Management System',
-    description:
-      'Less paperwork. Healthier flocks. A practical platform for smallholder farmers in Lilongwe.',
-  },
-  {
-    id: 'nexacode',
-    title: 'NexaCode',
-    description:
-      'A clear digital presence for a technology business, engineered for performance and reliability.',
-  },
-  {
-    id: 'personal-portfolio',
-    title: 'Personal Portfolio',
-    description:
-      'A home for my work and the story behind it. An exploration of thoughtful, lightweight web design.',
-  },
-]
 
 const pages = [
   {
